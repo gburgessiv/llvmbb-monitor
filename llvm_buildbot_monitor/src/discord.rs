@@ -1093,7 +1093,7 @@ impl MessageHandler {
         {
             Ok(_) => format!("OK! {raw_email} has been added as your email."),
             Err(x) => {
-                error!("Failed adding email {raw_email:?} for #{from_uid}: {x}");
+                error!("Failed adding email {raw_email:?} for #{from_uid}: {x:#}");
                 "Internal error :(".into()
             }
         }
@@ -1103,7 +1103,7 @@ impl MessageHandler {
         let mut emails = match self.storage.lock().unwrap().find_emails_for(from_uid) {
             Ok(x) => x,
             Err(x) => {
-                error!("Failed finding emails for #{from_uid}: {x}");
+                error!("Failed finding emails for #{from_uid}: {x:#}");
                 return "Internal error :(".into();
             }
         };
@@ -1140,7 +1140,7 @@ impl MessageHandler {
         {
             Ok(removed) => removed,
             Err(x) => {
-                error!("Failed adding email {raw_email:?} for #{from_uid}: {x}");
+                error!("Failed adding email {raw_email:?} for #{from_uid}: {x:#}");
                 return "Internal error :(".into();
             }
         };
